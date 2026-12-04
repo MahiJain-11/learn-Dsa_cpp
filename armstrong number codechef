@@ -1,0 +1,23 @@
+bool isArmstrong(int num) {
+
+	int len = 0;
+
+	int temp = num;
+
+	while (temp) {
+		++len;
+		temp /= 10;
+	}
+
+	temp = num;
+
+	
+	int sum = 0;
+	while (temp) {
+		sum += pow(temp % 10, len);
+		temp /= 10;
+	}
+
+	
+	return sum == num;
+}
