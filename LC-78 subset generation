@@ -1,0 +1,28 @@
+
+class Solution {
+public:
+    vector<vector<int>> ans;
+
+    void generate(int i, vector<int>& nums, vector<int>& subset) {
+        if (i == nums.size()) {
+            ans.push_back(subset);
+            return;
+        }
+
+        // Exclude
+        generate(i + 1, nums, subset);
+
+        // Include
+        subset.push_back(nums[i]);
+        generate(i + 1, nums, subset);
+
+        // Backtrack
+        subset.pop_back();
+    }
+
+    vector<vector<int>> subsets(vector<int>& nums) {
+        vector<int> subset;
+        generate(0, nums, subset);
+        return ans;
+    }
+};
